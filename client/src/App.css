@@ -1,0 +1,533 @@
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f3f5f9;
+  color: #172033;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  background: linear-gradient(135deg, #101c36, #174d70);
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 420px;
+  padding: 32px;
+  border-radius: 16px;
+  background: white;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.2);
+}
+
+.auth-card h1 {
+  text-align: center;
+  color: #0c7c59;
+  margin-bottom: 8px;
+}
+
+.auth-card > p {
+  text-align: center;
+  color: #687386;
+  margin-bottom: 25px;
+}
+
+.auth-card h2 {
+  margin-bottom: 20px;
+}
+
+.auth-card input {
+  width: 100%;
+  padding: 13px;
+  margin-bottom: 15px;
+  border: 1px solid #d6dce5;
+  border-radius: 8px;
+  outline-color: #0c9b70;
+}
+
+.auth-card > button {
+  width: 100%;
+  padding: 13px;
+  border: none;
+  border-radius: 8px;
+  background: #087c59;
+  color: white;
+  font-weight: bold;
+}
+
+.auth-card > button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.auth-error {
+  color: #d32f2f !important;
+  font-size: 14px;
+  margin-bottom: 15px !important;
+  text-align: left !important;
+}
+
+.auth-switch {
+  margin-top: 20px;
+  text-align: center;
+  font-size: 14px;
+}
+
+.auth-switch button {
+  margin-left: 6px;
+  border: none;
+  background: none;
+  color: #087c59;
+  font-weight: bold;
+}
+
+.app-header {
+  background: #10233f;
+  color: white;
+  padding: 18px 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.user-info button {
+  padding: 9px 15px;
+  border: none;
+  border-radius: 6px;
+  background: #e64b4b;
+  color: white;
+}
+
+.dashboard {
+  max-width: 1100px;
+  margin: 35px auto;
+  padding: 20px;
+}
+
+.dashboard h2 {
+  margin-bottom: 12px;
+}
+
+@media (max-width: 600px) {
+  .app-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .user-info {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .auth-card {
+    padding: 24px;
+  }
+}
+
+
+/* Header branding */
+.app-header h1 {
+  color: #ffffff;
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+.app-header {
+  min-height: 90px;
+}
+
+
+
+.match-dashboard {
+  width: 100%;
+}
+
+.match-heading {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.match-heading h2 {
+  margin: 12px 0 6px;
+}
+
+.live-indicator {
+  color: #e53935;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.score-card {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  gap: 20px;
+  background: #10233f;
+  color: white;
+  padding: 30px 20px;
+  border-radius: 14px;
+  text-align: center;
+}
+
+.team-score h3 {
+  font-size: 23px;
+  margin-bottom: 12px;
+}
+
+.main-score {
+  font-size: 38px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.team-score p,
+.match-status p {
+  margin-top: 8px;
+  color: #d5e2f2;
+}
+
+.match-status span {
+  font-size: 25px;
+  font-weight: bold;
+  color: #72d5a9;
+}
+
+.innings-title {
+  margin: 30px 0 15px;
+}
+
+.innings-card {
+  background: white;
+  padding: 18px;
+  border-radius: 10px;
+  margin-bottom: 12px;
+  border: 1px solid #e0e5ed;
+}
+
+.innings-card h4 {
+  margin-bottom: 10px;
+}
+
+.innings-card p {
+  margin: 6px 0;
+}
+
+.dashboard-message {
+  text-align: center;
+  padding: 30px;
+}
+
+.dashboard-error {
+  color: #d32f2f;
+  text-align: center;
+  padding: 30px;
+}
+
+@media (max-width: 600px) {
+  .score-card {
+    padding: 20px 10px;
+    gap: 8px;
+  }
+
+  .team-score h3 {
+    font-size: 17px;
+  }
+
+  .main-score {
+    font-size: 28px;
+  }
+
+  .match-status span {
+    font-size: 18px;
+  }
+}
+
+
+.connection-status {
+  margin-top: 10px;
+  font-size: 13px;
+  color: #087c59;
+}
+
+.recent-balls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 20px;
+  background: white;
+  border: 1px solid #e0e5ed;
+  border-radius: 12px;
+}
+
+.ball-item {
+  width: 65px;
+  height: 65px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  border-radius: 50%;
+  background: #10233f;
+  color: white;
+}
+
+.ball-item span {
+  font-size: 11px;
+  color: #cbd5e1;
+}
+
+.ball-item strong {
+  font-size: 19px;
+}
+
+
+
+.prediction-section {
+  margin-top: 30px;
+  padding: 22px;
+  background: white;
+  border: 1px solid #e0e5ed;
+  border-radius: 12px;
+}
+
+.prediction-section h3 {
+  margin-bottom: 12px;
+}
+
+.prediction-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.prediction-options button {
+  padding: 12px 20px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: white;
+}
+
+.prediction-options button.selected {
+  background: #10233f;
+  color: white;
+  border-color: #10233f;
+}
+
+.prediction-submit {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 8px;
+  background: #087c59;
+  color: white;
+}
+
+.prediction-submit:disabled {
+  opacity: 0.6;
+}
+
+.success-message {
+  color: #087c59;
+  margin-top: 12px;
+}
+
+.leaderboard-list {
+  display: grid;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.leaderboard-item {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px;
+  background: #f3f5f9;
+  border-radius: 8px;
+}
+
+
+.chat-section {
+  margin-top: 30px;
+  padding: 22px;
+  background: white;
+  border: 1px solid #e0e5ed;
+  border-radius: 12px;
+}
+
+.chat-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.chat-heading h3 {
+  margin: 0;
+}
+
+.chat-heading span {
+  color: #087c59;
+  font-size: 14px;
+}
+
+.chat-messages {
+  height: 300px;
+  overflow-y: auto;
+  padding: 15px;
+  background: #f3f5f9;
+  border-radius: 8px;
+}
+
+.chat-message {
+  background: white;
+  padding: 10px 14px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  overflow-wrap: anywhere;
+}
+
+.chat-message strong {
+  color: #10233f;
+}
+
+.chat-message p {
+  margin: 5px 0 0;
+}
+
+.chat-form {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.chat-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+}
+
+.chat-form button {
+  padding: 12px 22px;
+  background: #10233f;
+  color: white;
+  border: none;
+  border-radius: 8px;
+}
+
+.chat-form button:disabled {
+  opacity: 0.6;
+}
+
+.chat-note {
+  color: #64748b;
+  font-size: 13px;
+  margin-top: 12px;
+}
+
+@media (max-width: 600px) {
+  .chat-form {
+    flex-direction: column;
+  }
+
+  .chat-form button {
+    width: 100%;
+  }
+}
+
+.ask-section {
+  margin-top: 30px;
+  padding: 22px;
+  background: white;
+  border: 1px solid #e0e5ed;
+  border-radius: 12px;
+}
+
+.ask-section h3 {
+  margin: 0 0 8px;
+}
+
+.ask-section > p {
+  color: #64748b;
+  margin-bottom: 15px;
+}
+
+.ask-form {
+  display: flex;
+  gap: 10px;
+}
+
+.ask-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+}
+
+.ask-form button {
+  padding: 12px 22px;
+  background: #10233f;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.ask-form button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.ask-answer {
+  margin-top: 18px;
+  padding: 15px;
+  background: #f3f5f9;
+  border-radius: 8px;
+}
+
+.ask-answer p {
+  margin: 8px 0 0;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+  .ask-form {
+    flex-direction: column;
+  }
+
+  .ask-form button {
+    width: 100%;
+  }
+}
