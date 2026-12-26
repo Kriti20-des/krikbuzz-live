@@ -1,8 +1,15 @@
+
 import { useEffect, useRef, useState } from "react";
 import apiRequest from "../services/api";
 import PredictionPanel from "./PredictionPanel";
 import ChatPanel from "./ChatPanel";
 import AskMatch from "./AskMatch";
+
+const WS_BASE_URL =
+  import.meta.env.VITE_WS_URL ||
+  (import.meta.env.VITE_API_URL
+    ? import.meta.env.VITE_API_URL.replace(/^http/, "ws").replace(/\/api\/?$/, "") + "/ws"
+    : "ws://localhost:5000/ws");
 
 function MatchDashboard() {
   const [matches, setMatches] = useState([]);
@@ -11,7 +18,6 @@ function MatchDashboard() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [connectionStatus, setConnectionStatus] = useState("Connecting...");
-  
 
   const lastSeq = useRef(0);
 
@@ -33,7 +39,7 @@ function MatchDashboard() {
       setConnectionStatus("Connecting...");
 
       socket = new WebSocket(
-        `ws://localhost:5000/ws?matchId=${matchId}&since=${lastSeq.current}`
+        `${WS_BASE_URL}?matchId=${matchId}&since=${lastSeq.current}`
       );
 
       socket.onopen = () => {
@@ -46,7 +52,6 @@ function MatchDashboard() {
           const message = JSON.parse(event.data);
 
           if (message.type !== "ball") return;
-
           if (message.seq <= lastSeq.current) return;
 
           lastSeq.current = message.seq;
